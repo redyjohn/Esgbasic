@@ -1,4 +1,11 @@
+import { chapters } from '../data/questionStructure'
 import './WelcomePage.css'
+
+function chapterShortName(title) {
+  const match = title.match(/^(第.+章)\s*(.*)$/)
+  if (!match) return { heading: title, desc: '' }
+  return { heading: match[1], desc: match[2] }
+}
 
 function WelcomePage({ onNavigate }) {
   return (
@@ -26,26 +33,23 @@ function WelcomePage({ onNavigate }) {
       <section className="welcome-chapters" aria-label="章節概覽">
         <h2>練習章節</h2>
         <div className="chapter-cards">
-          <article className="chapter-card chapter-card--live">
-            <span className="chapter-badge">已開放</span>
-            <h3>第一章</h3>
-            <p>永續基本概念</p>
-          </article>
-          <article className="chapter-card">
-            <span className="chapter-badge chapter-badge--soon">建置中</span>
-            <h3>第二章</h3>
-            <p>永續資訊揭露</p>
-          </article>
-          <article className="chapter-card">
-            <span className="chapter-badge chapter-badge--soon">建置中</span>
-            <h3>第三章</h3>
-            <p>永續風險管理與治理</p>
-          </article>
-          <article className="chapter-card">
-            <span className="chapter-badge chapter-badge--soon">建置中</span>
-            <h3>第四章</h3>
-            <p>永續金融</p>
-          </article>
+          {chapters.map((ch) => {
+            const { heading, desc } = chapterShortName(ch.title)
+            return (
+              <article
+                key={ch.key}
+                className={`chapter-card ${ch.hasQuestions ? 'chapter-card--live' : ''}`}
+              >
+                <span
+                  className={`chapter-badge ${ch.hasQuestions ? '' : 'chapter-badge--soon'}`}
+                >
+                  {ch.hasQuestions ? '已開放' : '建置中'}
+                </span>
+                <h3>{heading}</h3>
+                <p>{desc}</p>
+              </article>
+            )
+          })}
         </div>
       </section>
     </div>
