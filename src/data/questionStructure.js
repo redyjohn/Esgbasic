@@ -32,8 +32,8 @@ export const chapters = [
     key: 'chapter3',
     title: '第三章 永續風險管理與治理',
     folder: 'Chapter3',
-    hasQuestions: false,
-    maxId: 0,
+    hasQuestions: true,
+    maxId: 197,
   },
   {
     key: 'chapter4',
