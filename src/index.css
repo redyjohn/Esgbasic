@@ -1,0 +1,48 @@
+:root {
+  --color-bg: #f0f7f4;
+  --color-surface: #ffffff;
+  --color-primary: #0d6e62;
+  --color-primary-dark: #0a554c;
+  --color-primary-light: #14a892;
+  --color-accent: #2dd4bf;
+  --color-text: #1a2e28;
+  --color-text-muted: #4d6b63;
+  --color-border: #c5ddd6;
+  --color-correct: #15803d;
+  --color-correct-bg: #ecfdf5;
+  --color-wrong: #b91c1c;
+  --color-wrong-bg: #fef2f2;
+  --font-sans: 'Noto Sans TC', system-ui, sans-serif;
+  --font-serif: 'Noto Serif TC', 'Noto Sans TC', serif;
+  --shadow-sm: 0 1px 3px rgba(13, 110, 98, 0.08);
+  --shadow-md: 0 8px 24px rgba(13, 110, 98, 0.12);
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: var(--color-primary);
+}
