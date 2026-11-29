@@ -39,8 +39,8 @@ export const chapters = [
     key: 'chapter4',
     title: '第四章 永續金融',
     folder: 'Chapter4',
-    hasQuestions: false,
-    maxId: 0,
+    hasQuestions: true,
+    maxId: 345,
   },
 ]
 
