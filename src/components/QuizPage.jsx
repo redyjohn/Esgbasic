@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react'
-import { loadQuestionBank, filterQuestionsByRange } from '../utils/questionLoader'
+import { loadQuestionBank, filterQuestionsByRange, shuffleQuestions } from '../utils/questionLoader'
 import { getQuestionBankPath } from '../data/questionStructure'
 import QuizResult from './QuizResult'
 import './QuizPage.css'
 
 function QuizPage({ quizConfig, onBack }) {
   const [questions, setQuestions] = useState([])
+  const [rangeQuestions, setRangeQuestions] = useState([])
   const [currentIndex, setCurrentIndex] = useState(0)
   const [answers, setAnswers] = useState({})
   const [revealed, setRevealed] = useState({})
@@ -28,7 +29,8 @@ function QuizPage({ quizConfig, onBack }) {
           quizConfig.range.end
         )
         if (!cancelled) {
-          setQuestions(filtered)
+          setRangeQuestions(filtered)
+          setQuestions(shuffleQuestions(filtered))
           setLoading(false)
         }
       } catch (err) {
@@ -105,6 +107,7 @@ function QuizPage({ quizConfig, onBack }) {
         quizConfig={quizConfig}
         onBack={onBack}
         onRetry={() => {
+          setQuestions(shuffleQuestions(rangeQuestions))
           setCurrentIndex(0)
           setAnswers({})
           setRevealed({})
@@ -112,7 +115,7 @@ function QuizPage({ quizConfig, onBack }) {
         }}
         onRetryWrongQuestions={() => {
           const wrongQuestions = questions.filter((q) => answers[q.id] !== q.correctAnswer)
-          setQuestions(wrongQuestions)
+          setQuestions(shuffleQuestions(wrongQuestions))
           setCurrentIndex(0)
           setAnswers({})
           setRevealed({})
