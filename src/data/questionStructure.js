@@ -67,7 +67,8 @@ export function getQuestionBankPath(category) {
   if (!meta) {
     throw new Error(`未知的章節：${category}`)
   }
-  return `/data/${meta.folder}/MultipleChoice.json`
+  const base = import.meta.env.BASE_URL || '/'
+  return `${base}data/${meta.folder}/MultipleChoice.json`
 }
 
 export function getQuestionBankId(category) {
