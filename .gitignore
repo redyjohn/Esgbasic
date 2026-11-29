@@ -2,3 +2,5 @@ node_modules/
 dist/
 ocr_work/
 oripdf/
+
+tools/__pycache__/
