@@ -25,8 +25,8 @@ export const chapters = [
     key: 'chapter2',
     title: '第二章 永續資訊揭露',
     folder: 'Chapter2',
-    hasQuestions: false,
-    maxId: 0,
+    hasQuestions: true,
+    maxId: 396,
   },
   {
     key: 'chapter3',
