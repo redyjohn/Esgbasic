@@ -76,6 +76,21 @@
   color: var(--color-text-muted);
 }
 
+.selection-button--mixed {
+  border-color: var(--color-primary-light);
+  background: #ecfdf8;
+}
+
+.mixed-summary {
+  margin: 0;
+  padding: 0.85rem 1.1rem 0.85rem 1.75rem;
+  border-radius: var(--radius);
+  background: #f8fafc;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  line-height: 1.7;
+}
+
 .empty-chapter {
   margin: 0;
   padding: 1rem 1.25rem;

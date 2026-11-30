@@ -1,3 +1,5 @@
+import { chapters, getQuestionBankPath, mixedPractice } from '../data/questionStructure'
+
 /**
  * 從 JSON 載入題庫，並將 correct_answer（1-based）轉為 correctAnswer（0-based）
  */
@@ -37,4 +39,39 @@ export function shuffleQuestions(questions) {
     ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
   }
   return shuffled
+}
+
+/** 不放回隨機抽 n 題 */
+export function sampleQuestions(questions, count) {
+  if (count >= questions.length) return shuffleQuestions(questions)
+  return shuffleQuestions(questions).slice(0, count)
+}
+
+/** 從指定章節全庫隨機抽 count 題 */
+export async function loadChapterRandomQuestions(category, count) {
+  const bank = await loadQuestionBank(getQuestionBankPath(category))
+  return sampleQuestions(bank.questions || [], count)
+}
+
+/**
+ * 依綜合練習設定，從各章隨機抽題後合併再洗牌。
+ * 使用字串 id（章 key + 原題號）避免跨章題號衝突。
+ */
+export async function loadMixedPracticeQuestions() {
+  const pools = await Promise.all(
+    mixedPractice.samples.map(async ({ chapterKey, count }) => {
+      const meta = chapters.find((ch) => ch.key === chapterKey)
+      if (!meta) throw new Error(`未知章節：${chapterKey}`)
+      const bank = await loadQuestionBank(getQuestionBankPath(meta.title))
+      const sampled = sampleQuestions(bank.questions || [], count)
+      return sampled.map((q) => ({
+        ...q,
+        sourceId: q.id,
+        id: `${meta.key}-${q.id}`,
+        chapterKey: meta.key,
+        chapterTitle: meta.title,
+      }))
+    })
+  )
+  return shuffleQuestions(pools.flat())
 }

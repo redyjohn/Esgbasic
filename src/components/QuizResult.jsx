@@ -38,7 +38,9 @@ function QuizResult({ questions, answers, quizConfig, onBack, onRetry, onRetryWr
                 return (
                   <li key={question.id} className="review-item">
                     <p className="review-title">
-                      第 {order} 題（題號 {question.id}）
+                      第 {order} 題（
+                      {question.chapterTitle ? `${question.chapterTitle} · ` : ''}
+                      題號 {question.sourceId ?? question.id}）
                     </p>
                     <p className="review-question">{question.question}</p>
                     <p className="review-line review-line--wrong">

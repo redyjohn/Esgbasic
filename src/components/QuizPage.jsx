@@ -1,6 +1,12 @@
 import { useState, useEffect } from 'react'
-import { loadQuestionBank, filterQuestionsByRange, shuffleQuestions } from '../utils/questionLoader'
-import { getQuestionBankPath } from '../data/questionStructure'
+import {
+  loadQuestionBank,
+  filterQuestionsByRange,
+  shuffleQuestions,
+  loadMixedPracticeQuestions,
+  loadChapterRandomQuestions,
+} from '../utils/questionLoader'
+import { getQuestionBankPath, CHAPTER_RANDOM_COUNT } from '../data/questionStructure'
 import QuizResult from './QuizResult'
 import './QuizPage.css'
 
@@ -21,16 +27,33 @@ function QuizPage({ quizConfig, onBack }) {
       try {
         setLoading(true)
         setError(null)
-        const path = getQuestionBankPath(quizConfig.category)
-        const questionBank = await loadQuestionBank(path)
-        const filtered = filterQuestionsByRange(
-          questionBank.questions,
-          quizConfig.range.start,
-          quizConfig.range.end
-        )
+
+        let pool
+        if (quizConfig.mode === 'mixed') {
+          pool = await loadMixedPracticeQuestions()
+        } else if (quizConfig.mode === 'random') {
+          pool = await loadChapterRandomQuestions(
+            quizConfig.category,
+            quizConfig.sampleCount ?? CHAPTER_RANDOM_COUNT
+          )
+        } else {
+          const path = getQuestionBankPath(quizConfig.category)
+          const questionBank = await loadQuestionBank(path)
+          pool = filterQuestionsByRange(
+            questionBank.questions,
+            quizConfig.range.start,
+            quizConfig.range.end
+          )
+        }
+
         if (!cancelled) {
-          setRangeQuestions(filtered)
-          setQuestions(shuffleQuestions(filtered))
+          setRangeQuestions(pool)
+          // mixed / random 已在抽題時洗牌；固定題組再洗一次順序
+          setQuestions(
+            quizConfig.mode === 'mixed' || quizConfig.mode === 'random'
+              ? pool
+              : shuffleQuestions(pool)
+          )
           setLoading(false)
         }
       } catch (err) {
@@ -143,6 +166,7 @@ function QuizPage({ quizConfig, onBack }) {
   const selectedAnswer = answers[currentQuestion.id]
   const isRevealed = revealed[currentQuestion.id]
   const isCorrect = selectedAnswer === currentQuestion.correctAnswer
+  const displayId = currentQuestion.sourceId ?? currentQuestion.id
 
   return (
     <div className="quiz-page">
@@ -154,6 +178,7 @@ function QuizPage({ quizConfig, onBack }) {
           <h2>{quizConfig.category}</h2>
           <p className="quiz-meta">
             {quizConfig.range.label} · 第 {currentIndex + 1} / {questions.length} 題
+            {currentQuestion.chapterTitle ? ` · ${currentQuestion.chapterTitle}` : ''}
           </p>
         </div>
         <div className="progress-bar" role="progressbar" aria-valuenow={currentIndex + 1} aria-valuemax={questions.length}>
@@ -165,7 +190,7 @@ function QuizPage({ quizConfig, onBack }) {
       </header>
 
       <div className="question-card">
-        <div className="question-number">題目 {currentQuestion.id}</div>
+        <div className="question-number">題目 {displayId}</div>
         <h3 className="question-text">{currentQuestion.question}</h3>
 
         <div className="options-container">

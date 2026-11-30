@@ -44,6 +44,23 @@ export const chapters = [
   },
 ]
 
+/** 單章隨機練習抽題數 */
+export const CHAPTER_RANDOM_COUNT = 50
+
+/** 綜合練習：各章隨機抽題數量 */
+export const mixedPractice = {
+  title: '綜合練習',
+  samples: [
+    { chapterKey: 'chapter1', count: 19 },
+    { chapterKey: 'chapter2', count: 20 },
+    { chapterKey: 'chapter3', count: 17 },
+    { chapterKey: 'chapter4', count: 24 },
+  ],
+  get total() {
+    return this.samples.reduce((sum, s) => sum + s.count, 0)
+  },
+}
+
 /** 與 taxiquiz 類似的三層結構：章節 → 題型 → 地區（此專案僅選擇題、無地區） */
 export const questionStructure = Object.fromEntries(
   chapters.map((ch) => [
